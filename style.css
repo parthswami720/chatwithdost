@@ -1,0 +1,211 @@
+/* === Reset === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #f2f4f8, #d9e4f5);
+    overflow: hidden;
+}
+
+/* === Header / Welcome Section === */
+.contaner {
+    text-align: center;
+    padding: 10vh 20px 5vh;
+    background: linear-gradient(to right, #667eea, #764ba2);
+    color: white;
+    border-radius: 0 0 40px 40px;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.contaner h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.contaner p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* === Chat Area === */
+.chat-contener {
+    padding: 30px;
+    max-height: 65vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    scroll-behavior: smooth;
+}
+
+/* === Chat Bubbles === */
+.user-chat-box,
+.ai-chat-box {
+    display: flex;
+    align-items: flex-start;
+    padding: 15px 20px;
+    border-radius: 25px;
+    max-width: 75%;
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    gap: 15px;
+    word-break: break-word;
+    line-height: 1.6;
+    transition: all 0.3s ease-in-out;
+    animation: slideIn 0.4s ease;
+}
+
+/* Animations */
+@keyframes slideIn {
+    0% { transform: translateY(30px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* === User & AI Specific Styles === */
+.user-chat-box {
+    align-self: flex-end;
+    background: linear-gradient(to right, #43e97b, #38f9d7);
+    color: #111;
+}
+
+.ai-chat-box {
+    align-self: flex-start;
+    background: linear-gradient(to right, #c3cfe2, #cfd9df);
+    color: #000;
+}
+
+/* === Profile Images === */
+#user, #ai {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.user-img img,
+.ai-img img {
+    display: block;
+}
+
+/* === Typing Effect Cursor === */
+.typing-cursor::after {
+    content: "|";
+    animation: blink 1s infinite;
+    font-weight: bold;
+    margin-left: 2px;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* === Input Area === */
+.user-input {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 10vh;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.15);
+    z-index: 100;
+}
+
+#userbox {
+    flex: 1;
+    height: 52px;
+    border-radius: 30px 0 0 30px;
+    border: 1px solid #ccc;
+    padding: 0 20px;
+    font-size: 1rem;
+    outline: none;
+    background: #f1f5fa;
+    transition: all 0.3s ease-in-out;
+}
+
+#userbox:focus {
+    border-color: #667eea;
+    background-color: #e7edff;
+}
+
+/* === Send Button === */
+#btn {
+    width: 120px;
+    height: 52px;
+    border-radius: 0 30px 30px 0;
+    border: none;
+    background: linear-gradient(to right, #667eea, #764ba2);
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+#btn:hover {
+    background: linear-gradient(to right, #5a65dd, #6d4bc5);
+}
+
+/* === Loading Image === */
+#loading {
+    margin-left: 10px;
+    width: 30px;
+}
+
+/* === Scrollbar Styling === */
+.chat-contener::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-contener::-webkit-scrollbar-thumb {
+    background: #bbb;
+    border-radius: 10px;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    .contaner h1 {
+        font-size: 2rem;
+    }
+
+    .contaner p {
+        font-size: 0.95rem;
+    }
+
+    .user-chat-box,
+    .ai-chat-box {
+        max-width: 90%;
+        font-size: 0.95rem;
+    }
+
+    #btn {
+        width: 90px;
+        font-size: 0.9rem;
+    }
+
+    #user, #ai {
+        width: 36px;
+        height: 36px;
+    }
+
+    #userbox {
+        font-size: 0.9rem;
+    }
+}
